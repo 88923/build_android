@@ -1,5 +1,5 @@
 # build_android
-
+DO NOT COMPLAIN ABOUT IF SOMETHING IS BROKEN UNLESS YOU HAVE A FIX IN MIND, ITS JUST PUBLIC BECAUSE ITS BOTHERSOME TO SIGN IN SOMETIMES.
 Reusable Android APK build system. It runs Gradle for a Gradle-based Android
 project, manages the version in `version.json`, injects manifest permissions,
 and can generate a GitHub Actions workflow. Use it vendored next to a project
