@@ -59,7 +59,7 @@ def ensure_build_android_defaults() -> None:
                 "compile_sdk": 34,
                 "permissions": [],
                 "github_actions": {
-                    "enabled": false,
+                    "enabled": False,
                     "os": "ubuntu-latest",
                     "jdk_version": 17,
                     "gradle_task": "assembleDebug",
