@@ -21,6 +21,17 @@ def _result(stdout: str = "", stderr: str = "", returncode: int = 1) -> SimpleNa
 
 
 class RunCmdSetupTests(unittest.TestCase):
+    def test_configures_environment_before_running(self) -> None:
+        with patch.object(build.prereqs, "configure_managed_environment") as configure, patch.object(
+            build.subprocess,
+            "run",
+            return_value=_result(stdout="BUILD SUCCESSFUL", returncode=0),
+        ) as run:
+            build.run_cmd(["gradle", "assembleDebug"])
+
+        configure.assert_called_once_with()
+        self.assertEqual(run.call_args.kwargs["env"], build.os.environ.copy())
+
     def test_retries_after_setup_for_each_new_missing_tool(self) -> None:
         offers: list[list[str]] = []
 

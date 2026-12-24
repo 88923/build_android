@@ -94,6 +94,21 @@ class ManagedEnvironmentTests(unittest.TestCase):
                 prereqs.configure_managed_environment()
                 self.assertEqual(Path(os.environ["JAVA_HOME"]).resolve(), system_jdk.resolve())
 
+    def test_adds_valid_java_home_bin_to_path(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            system_jdk = _make_java_home(Path(tmp) / "system-jdk")
+            env = {
+                "BUILD_ANDROID_TOOLS_DIR": str(Path(tmp) / "missing"),
+                "JAVA_HOME": str(system_jdk),
+                "PATH": "",
+            }
+            with patch.dict(os.environ, env, clear=True):
+                prereqs.configure_managed_environment()
+                self.assertEqual(
+                    os.environ["PATH"].split(os.pathsep)[0],
+                    str(system_jdk / "bin"),
+                )
+
     def test_gradle_available_through_project_wrapper(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             android_dir = Path(tmp) / "project" / "android"

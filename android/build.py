@@ -32,6 +32,7 @@ def run_cmd(
     Gradle), the setup GUI is offered and the command is retried
     automatically after tools are installed.
     """
+    prereqs.configure_managed_environment()
     log(f"Running: {' '.join(cmd)}")
     shell = sys.platform == "win32"
     offered: set[str] = set()
@@ -48,7 +49,12 @@ def run_cmd(
     while True:
         try:
             result = subprocess.run(
-                cmd, cwd=cwd, capture_output=True, text=True, shell=shell
+                cmd,
+                cwd=cwd,
+                capture_output=True,
+                text=True,
+                shell=shell,
+                env=os.environ.copy(),
             )
         except FileNotFoundError:
             if cmd and cmd[0] == "gradle" and maybe_setup(["gradle"]):

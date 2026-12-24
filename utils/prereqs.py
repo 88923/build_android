@@ -231,10 +231,11 @@ def activate_gradle(bin_dir: Path) -> None:
 
 def configure_managed_environment() -> None:
     """Point JAVA_HOME / ANDROID_HOME / PATH at tools installed by the setup GUI."""
-    if _valid_java_home(os.environ.get("JAVA_HOME")) is None:
-        managed_java = _managed_java_home()
-        if managed_java is not None:
-            activate_java(managed_java)
+    java_home = _valid_java_home(os.environ.get("JAVA_HOME"))
+    if java_home is None:
+        java_home = find_java_home()
+    if java_home is not None:
+        activate_java(java_home)
 
     if _env_android_sdk() is None:
         managed_sdk = managed_android_sdk_dir()

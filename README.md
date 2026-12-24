@@ -11,6 +11,7 @@ or install it with pip.
 - A Gradle-based Android project (`android/` with a `gradlew` wrapper, or
   `gradle` on `PATH`)
 - Java 17 and the Android SDK
+- Windows 10+
 
 If Java, the Android SDK or Gradle are missing, the build detects that from
 the Gradle output and opens a small setup window. It downloads the selected
