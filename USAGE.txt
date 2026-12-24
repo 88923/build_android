@@ -1,0 +1,199 @@
+build_android - Android APK Build System
+=========================================
+
+Overview
+--------
+This repository provides a reusable, Git-pullable build system for Android
+APKs. It runs Gradle for a Gradle-based Android project, manages the version
+in ``version.json``, injects manifest permissions, and can generate a GitHub
+Actions workflow.
+
+It needs Python 3.9+, Java 17, the Android SDK, and either the project's
+``gradlew`` wrapper or ``gradle`` on PATH. Missing tools can be installed from
+the automatic setup window described below.
+
+Quick start
+-----------
+1. Place the ``build_android/`` folder next to your Gradle-based Android project::
+
+       YourProject/
+       |-- android/
+       |   |-- build.gradle
+       |   |-- settings.gradle
+       |   `-- app/
+       `-- build_android/   (this repo)
+
+2. Add android config fields to your project's ``version.json``::
+
+       {
+           "version": "1.0.0",
+           "product": "MyApp",
+           "company": "YourCompany",
+           "android_dir": "android",
+           "app_module": "app",
+           "build_variant": "debug",
+           "apk_name": "MyApp-debug.apk",
+           "app_name": "MyApp"
+       }
+
+   If you don't have a ``version.json``, the build script will auto-generate
+   one with sensible defaults when you first run it.
+
+3. Build the APK::
+
+       python build_android/build.py build
+
+   Or from your project root directly (vendored mode)::
+
+       cd YourProject
+       python build_android/build.py
+
+4. Find your APK in ``dist/``.
+
+
+Automatic setup for missing tools
+---------------------------------
+If Gradle fails because a required tool is missing - for example::
+
+    ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+``build_android`` opens a small Tk setup window listing what is missing
+(Java JDK, Android SDK, or Gradle). Click **Install** and the tools are
+downloaded into ``~/.build_android/tools`` - no administrator rights needed.
+When the install finishes, click **Continue** and the build retries
+automatically.
+
+Tools installed there are picked up automatically by later builds. The
+Android SDK packages come from ``github_actions.sdk_packages`` in
+``version.json`` when present; otherwise ``platform-tools``,
+``platforms;android-<compile_sdk>`` and a matching ``build-tools`` package
+are installed.
+
+Set ``BUILD_ANDROID_NO_GUI=1`` to use a console prompt instead of the window.
+The setup window can also be opened directly::
+
+    python -m build_android.utils.setup_gui
+
+
+CLI reference
+-------------
+::
+
+    usage: build.py [-h] [--bump] [--no-bump] [--set-version SET_VERSION]
+                    [--product PRODUCT] [--company COMPANY]
+                    [--variant VARIANT] [--apk-name APK_NAME]
+                    [{all,clean,version,build,init-ci}]
+
+**Actions (default: build):**
+
+- ``build``   - Build the APK (default action)
+- ``clean``   - Remove the ``dist/`` directory
+- ``version``  - Show / bump version, then exit
+- ``all``     - Clean, version bump, build
+- ``init-ci`` - Generate ``.github/workflows/build.yml`` from version.json config
+
+**Options:**
+
+- ``--bump``              - Bump the patch version (e.g. 1.0.0 to 1.0.1)
+- ``--no-bump``           - Skip auto-bump even if enabled
+- ``--set-version X.Y.Z`` - Set an explicit version
+- ``--product NAME``      - Override product name
+- ``--company NAME``      - Override company name
+- ``--variant VARIANT``   - Android build variant (debug/release)
+- ``--apk-name NAME``     - Override output APK filename
+
+
+Path resolution
+---------------
+The build system finds your project root in this order:
+
+1. **``BUILD_ANDROID_ROOT``** environment variable (set this for external use)
+2. **Vendored mode** - parent of ``build_android/`` has a ``version.json``
+3. **Current working directory** - when pip-installed
+
+
+Configuration fields (version.json)
+------------------------------------
+
+**Build settings:**
+
+- ``android_dir``    - Path to the Android Gradle project (default: ``"android"``)
+- ``app_module``     - Gradle app module name (default: ``"app"``)
+- ``build_variant``  - ``"debug"`` or ``"release"`` (default: ``"debug"``)
+- ``apk_name``       - Output APK filename (default: ``"App-debug.apk"``)
+- ``app_name``       - Human-readable app name (used in banner)
+
+**Android identity & SDK:**
+
+- ``application_id`` - Android applicationId (default: ``"com.example.app"``)
+- ``min_sdk``        - Minimum SDK version (default: ``24``)
+- ``target_sdk``     - Target SDK version (default: ``34``)
+- ``compile_sdk``    - Compile SDK version (default: ``34``)
+
+**Permissions (injected into AndroidManifest.xml automatically):**
+
+Permissions can be plain strings or dicts with extra attributes::
+
+    "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        {"name": "android.permission.WRITE_EXTERNAL_STORAGE", "maxSdkVersion": "28"}
+    ]
+
+On each build, the system parses your existing ``AndroidManifest.xml``
+and adds any ``<uses-permission>`` elements that aren't already present.
+Existing permissions are never removed.
+
+Generate CI workflow::
+
+    python build.py init-ci
+
+This creates ``.github/workflows/build.yml`` based on your
+``github_actions`` config. The workflow is also auto-generated
+during ``build`` / ``all`` if enabled.
+
+**GitHub Actions CI (generates ``.github/workflows/build.yml``):**
+
+::
+
+    "github_actions": {
+        "enabled": true,
+        "os": "ubuntu-latest",
+        "jdk_version": 17,
+        "gradle_task": "assembleDebug",
+        "artifact_name": "App-debug.apk",
+        "artifact_path": "android/app/build/outputs/apk/debug/app-debug.apk"
+    }
+
+Set ``"enabled": false`` or omit the field to skip CI generation.
+Generate the workflow manually with ``python build.py init-ci``,
+or it will auto-generate during ``build`` / ``all`` if enabled.
+
+
+Examples
+--------
+Build a debug APK::
+
+    python build.py build
+
+Build a release APK::
+
+    python build.py build --variant release
+
+Clean and rebuild with version bump::
+
+    python build.py all --bump
+
+Override output name::
+
+    python build.py build --apk-name MyCustomApp.apk
+
+Use from a different directory (set BUILD_ANDROID_ROOT)::
+
+    set BUILD_ANDROID_ROOT=C:\Projects\MyApp
+    python G:\Code\build_android\build.py build
+
+
+Issues
+------
+Report bugs or request features at https://github.com/88923/build_android/issues.

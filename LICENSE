@@ -1,0 +1,43 @@
+build_android Source-Available License 1.0
+
+Copyright (c) 2026 88923. All rights reserved.
+
+This license applies to the software in this repository (the "Software"),
+including its source code, templates and documentation.
+
+1. Permission
+   Subject to the restrictions below, you are free to:
+   a. use the Software for any purpose, including personal, internal and
+      commercial projects;
+   b. copy and modify the Software for your own use, including use by employees
+      or contractors within your own organization;
+   c. use the Software to build, package and distribute your own applications.
+
+2. Restrictions
+   You may not, without prior written permission from the copyright holder:
+   a. sell, resell, rent, lease, sublicense or otherwise commercially exploit
+      the Software itself or any modified version of it;
+   b. redistribute, publish or otherwise make the Software or any modified
+      version of it available to any third party, whether for a fee or free of
+      charge (except for use by employees or contractors within your own
+      organization);
+   c. remove or alter this license or any copyright notice in the Software.
+
+3. Works created with the Software
+   Applications, packages, installers and other artifacts that you create
+   using the Software ("Built Works") are not covered by this license. You own
+   your Built Works and may license, distribute and sell them under any terms
+   you choose. The restrictions in section 2 apply only to the Software itself,
+   not to Built Works.
+
+4. Termination
+   This license terminates automatically if you breach any of its terms. On
+   termination you must stop using and delete all copies of the Software.
+
+5. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+   IN THE SOFTWARE.

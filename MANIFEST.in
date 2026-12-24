@@ -1,0 +1,6 @@
+include README.md
+include USAGE.txt
+include LICENSE
+recursive-include android *.py
+recursive-include storage *.py
+recursive-include utils *.py

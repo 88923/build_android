@@ -1,0 +1,30 @@
+# Generated per-project build metadata
+LICENSE.txt
+version.json
+local.properties
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+android/.gradle/
+android/**/build/
+*.apk
+
+# Signing secrets
+.secrets/
+*.keystore
+*.jks
+
+# Editors
+.vscode/
+.idea/

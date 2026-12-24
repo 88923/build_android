@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "build_android"
+dynamic = ["version"]
+description = "Android APK build system - reusable, Git-pullable, Gradle-based."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-build-android-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "88923" }]
+
+[project.scripts]
+build-android = "build_android.build:main"
+
+[project.urls]
+Repository = "https://github.com/88923/build_android"
+
+[tool.setuptools]
+include-package-data = true
+packages = [
+    "build_android",
+    "build_android.android",
+    "build_android.storage",
+    "build_android.utils",
+]
+
+[tool.setuptools.package-dir]
+build_android = "."
+
+[tool.setuptools.package-data]
+build_android = ["README.md", "USAGE.txt"]
+
+[tool.setuptools.dynamic]
+version = { attr = "build_android.__version__" }
